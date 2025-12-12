@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+
+<div class="app">
+  <div class="app-header">
+    <h1>Todo List</h1>
+    <p class="subtitle">Stay organized — stay productive ✨</p>
+  </div>
+
+  <!-- INPUT CARD -->
+  <div class="input-card">
+    <div class="inputs">
+      <input id="taskInput" type="text" placeholder="What do you want to do?">
+      <select id="categoryInput">
+        <option value="">Select category</option>
+        <option>Homework</option>
+        <option>Personal</option>
+        <option>Daily</option>
+      </select>
+      <input id="dateInput" type="date">
+      <button id="addBtn" class="btn-add">+</button>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="filters">
+      <select id="filterCategory">
+        <option value="all">All Categories</option>
+        <option>Homework</option>
+        <option>Personal</option>
+        <option>Daily</option>
+      </select>
+
+      <select id="filterStatus">
+        <option value="all">All Status</option>
+        <option value="done">Done</option>
+        <option value="not">Not Done</option>
+      </select>
+    </div>
+
+    <button id="deleteAllBtn" class="btn-danger">Delete All</button>
+  </div>
+
+  <!-- TASK LIST -->
+  <div id="taskList" class="task-list"></div>
+  <p id="empty" class="empty">No tasks yet — add something to get started ✨</p>
+
+</div>
+
+<script src="JS/script.js"></script>
+</body>
+</html>
