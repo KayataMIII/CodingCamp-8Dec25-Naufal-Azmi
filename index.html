@@ -1,60 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Todo List</title>
-  <link rel="stylesheet" href="CSS/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Tone Todo List</title>
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
 <body>
 
-<div class="app">
-  <div class="app-header">
-    <h1>Todo List</h1>
-    <p class="subtitle">Stay organized — stay productive ✨</p>
-  </div>
+    <div class="app">
 
-  <!-- INPUT CARD -->
-  <div class="input-card">
-    <div class="inputs">
-      <input id="taskInput" type="text" placeholder="What do you want to do?">
-      <select id="categoryInput">
-        <option value="">Select category</option>
-        <option>Homework</option>
-        <option>Personal</option>
-        <option>Daily</option>
-      </select>
-      <input id="dateInput" type="date">
-      <button id="addBtn" class="btn-add">+</button>
+        <header class="app-header">
+            <h1>To-Do List</h1>
+            <p class="subtitle">Minimalist • Earth Tone • Clean UI</p>
+        </header>
+
+        <!-- INPUT CARD -->
+        <section class="input-card">
+
+            <div class="inputs">
+                <input type="text" id="taskInput" placeholder="Add a task...">
+                <select id="categoryInput">
+                    <option value="">Category</option>
+                    <option value="Homework">Homework</option>
+                    <option value="Project">Project</option>
+                    <option value="Daily">Daily</option>
+                </select>
+                <input type="date" id="deadlineInput">
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="controls">
+                <button id="addBtn" class="btn-add">+</button>
+
+                <div id="editControls" class="hidden">
+                    <button id="saveBtn" class="btn-save">Save</button>
+                    <button id="cancelBtn" class="btn-cancel">Cancel</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- TOOLBAR -->
+        <section class="toolbar">
+            <div class="filters">
+                <select id="filterCategory">
+                    <option value="All">All Categories</option>
+                    <option value="Homework">Homework</option>
+                    <option value="Project">Project</option>
+                    <option value="Daily">Daily</option>
+                </select>
+
+                <select id="filterStatus">
+                    <option value="All">All Status</option>
+                    <option value="Not Done">Not Done</option>
+                    <option value="Done">Done</option>
+                </select>
+            </div>
+
+            <button id="deleteAllBtn" class="btn-danger">Delete All</button>
+        </section>
+
+        <!-- TASK LIST -->
+        <section id="taskList" class="task-list">
+            <p id="emptyHint" class="empty">No tasks yet.</p>
+        </section>
+
     </div>
-  </div>
 
-  <!-- Toolbar -->
-  <div class="toolbar">
-    <div class="filters">
-      <select id="filterCategory">
-        <option value="all">All Categories</option>
-        <option>Homework</option>
-        <option>Personal</option>
-        <option>Daily</option>
-      </select>
-
-      <select id="filterStatus">
-        <option value="all">All Status</option>
-        <option value="done">Done</option>
-        <option value="not">Not Done</option>
-      </select>
-    </div>
-
-    <button id="deleteAllBtn" class="btn-danger">Delete All</button>
-  </div>
-
-  <!-- TASK LIST -->
-  <div id="taskList" class="task-list"></div>
-  <p id="empty" class="empty">No tasks yet — add something to get started ✨</p>
-
-</div>
-
-<script src="JS/script.js"></script>
+    <script src="JS/script.js"></script>
 </body>
 </html>

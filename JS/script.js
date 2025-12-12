@@ -1,99 +1,158 @@
 const taskInput = document.getElementById("taskInput");
 const categoryInput = document.getElementById("categoryInput");
-const dateInput = document.getElementById("dateInput");
+const deadlineInput = document.getElementById("deadlineInput");
 const addBtn = document.getElementById("addBtn");
+
+const editControls = document.getElementById("editControls");
+const saveBtn = document.getElementById("saveBtn");
+const cancelBtn = document.getElementById("cancelBtn");
 
 const filterCategory = document.getElementById("filterCategory");
 const filterStatus = document.getElementById("filterStatus");
+const deleteAllBtn = document.getElementById("deleteAllBtn");
 
 const taskList = document.getElementById("taskList");
-const empty = document.getElementById("empty");
-const deleteAllBtn = document.getElementById("deleteAllBtn");
+const emptyHint = document.getElementById("emptyHint");
 
 let tasks = [];
 let editIndex = null;
 
-// Render tasks
-function render() {
-  taskList.innerHTML = "";
 
-  let filtered = tasks.filter(t => {
-    if (filterCategory.value !== "all" && t.category !== filterCategory.value) return false;
-    if (filterStatus.value === "done" && !t.done) return false;
-    if (filterStatus.value === "not" && t.done) return false;
-    return true;
-  });
-
-  if (filtered.length === 0) {
-    empty.style.display = "block";
-  } else empty.style.display = "none";
-
-  filtered.forEach((task, index) => {
-    const card = document.createElement("div");
-    card.className = "task-card" + (task.done ? " done" : "");
-
-    card.innerHTML = `
-      <div class="task-info">
-        <div class="task-title">${task.text}</div>
-        <div class="task-meta">${task.category || "No category"} • ${task.date || "No date"}</div>
-      </div>
-
-      <div class="task-actions">
-        <button class="icon-btn" onclick="toggle(${index})">✓</button>
-        <button class="icon-btn" onclick="startEdit(${index})">✎</button>
-        <button class="icon-btn delete" onclick="del(${index})">🗑</button>
-      </div>
-    `;
-
-    taskList.appendChild(card);
-  });
+function resetForm() {
+    taskInput.value = "";
+    categoryInput.value = "";
+    deadlineInput.value = "";
 }
 
-// Add or Update
-addBtn.onclick = function () {
-  const text = taskInput.value.trim();
-  const cat = categoryInput.value;
-  const date = dateInput.value;
+function showEditMode(show) {
+    if (show) {
+        addBtn.classList.add("hidden");
+        editControls.classList.remove("hidden");
+    } else {
+        addBtn.classList.remove("hidden");
+        editControls.classList.add("hidden");
+    }
+}
 
-  if (!text) return;
 
-  if (editIndex !== null) {
-    tasks[editIndex] = { ...tasks[editIndex], text, category: cat, date };
-    editIndex = null;
-    addBtn.textContent = "+";
-    addBtn.classList.remove("btn-cancel");
-  } else {
-    tasks.push({ text, category: cat, date, done: false });
-  }
+function render() {
+    taskList.innerHTML = "";
 
-  taskInput.value = "";
-  render();
+    const fCat = filterCategory.value;
+    const fStat = filterStatus.value;
+
+    const visible = tasks
+        .map((t, i) => ({ ...t, idx: i }))
+        .filter(t => {
+            if (fCat !== "All" && t.category !== fCat) return false;
+            if (fStat !== "All" && t.status !== fStat) return false;
+            return true;
+        });
+
+    if (visible.length === 0) {
+        emptyHint.style.display = "block";
+        return;
+    }
+
+    emptyHint.style.display = "none";
+
+    visible.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "task-card" + (t.status === "Done" ? " done" : "");
+
+        card.innerHTML = `
+            <div class="task-info">
+                <div class="task-title">${t.text}</div>
+                <div class="task-meta">${t.category} • ${t.date}</div>
+            </div>
+
+            <div class="task-actions">
+                <button class="icon-btn" onclick="toggleStatus(${t.idx})">✓</button>
+                <button class="icon-btn" onclick="startEdit(${t.idx})">✎</button>
+                <button class="icon-btn delete" onclick="deleteTask(${t.idx})">🗑</button>
+            </div>
+        `;
+
+        taskList.appendChild(card);
+    });
+}
+
+
+addBtn.onclick = () => {
+    if (!taskInput.value.trim()) return alert("Enter a task.");
+    if (!categoryInput.value) return alert("Choose a category.");
+    if (!deadlineInput.value) return alert("Choose a date.");
+
+    tasks.push({
+        text: taskInput.value,
+        category: categoryInput.value,
+        date: deadlineInput.value,
+        status: "Not Done"
+    });
+
+    resetForm();
+    render();
 };
 
-function toggle(i) {
-  tasks[i].done = !tasks[i].done;
-  render();
-}
 
 function startEdit(i) {
-  const t = tasks[i];
-  taskInput.value = t.text;
-  categoryInput.value = t.category;
-  dateInput.value = t.date;
+    editIndex = i;
+    const t = tasks[i];
 
-  editIndex = i;
-  addBtn.textContent = "Save";
+    taskInput.value = t.text;
+    categoryInput.value = t.category;
+    deadlineInput.value = t.date;
+
+    showEditMode(true);
 }
 
-function del(i) {
-  tasks.splice(i, 1);
-  render();
-}
 
-deleteAllBtn.onclick = function () {
-  tasks = [];
-  render();
+saveBtn.onclick = () => {
+    if (editIndex === null) return;
+
+    tasks[editIndex].text = taskInput.value;
+    tasks[editIndex].category = categoryInput.value;
+    tasks[editIndex].date = deadlineInput.value;
+
+    editIndex = null;
+    resetForm();
+    showEditMode(false);
+    render();
 };
+
+
+cancelBtn.onclick = () => {
+    editIndex = null;
+    resetForm();
+    showEditMode(false);
+};
+
+
+function toggleStatus(i) {
+    tasks[i].status = tasks[i].status === "Done" ? "Not Done" : "Done";
+    render();
+}
+
+
+function deleteTask(i) {
+    tasks.splice(i, 1);
+
+    if (editIndex === i) {
+        showEditMode(false);
+        resetForm();
+    }
+
+    render();
+}
+
+
+deleteAllBtn.onclick = () => {
+        tasks = [];
+        resetForm();
+        showEditMode(false);
+        render();
+};
+
 
 filterCategory.onchange = render;
 filterStatus.onchange = render;
